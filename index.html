@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Petrica Alexandru Paduraru · Junior Full Stack Developer</title>
+<meta name="description" content="Sviluppatore full stack Java, Spring Boot e Angular: esperienza, progetti (Repetita, FocusVille, DispensaHub), competenze e contatti.">
+<link rel="canonical" href="https://runewort.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b6e6c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23ffffff'%3EPP%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Petrica Alexandru Paduraru · Junior Full Stack Developer">
+<meta property="og:description" content="Sviluppatore full stack Java, Spring Boot e Angular: esperienza, progetti (Repetita, FocusVille, DispensaHub), competenze e contatti.">
+<meta property="og:url" content="https://runewort.github.io/">
+<meta property="og:image" content="https://runewort.github.io/img/focusville.png">
+<style>
+/* Reset di base */
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Layout: «fascicolo tecnico» — intestazione asciutta, esperienza, poi una scheda per progetto (testo a sinistra, scheda di build in monospazio a destra), competenze e contatti. */
+:root {
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #15202a;
+  --muted: #55626e;
+  --line: #d5dbe1;
+  --accent: #0b6e6c;
+  --accent-soft: #dcefee;
+  --ok: #1d7a3e;
+  --ok-soft: #e1f2e6;
+  --warn: #8a5a00;
+  --warn-soft: #f8ecd2;
+  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161d; --surface: #16202a; --ink: #e4eaf0; --muted: #9aa8b5; --line: #2a3744;
+    --accent: #4cc3bd; --accent-soft: #14353a; --ok: #6fd391; --ok-soft: #173325;
+    --warn: #f0c060; --warn-soft: #3a2e12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161d; --surface: #16202a; --ink: #e4eaf0; --muted: #9aa8b5; --line: #2a3744;
+  --accent: #4cc3bd; --accent-soft: #14353a; --ok: #6fd391; --ok-soft: #173325;
+  --warn: #f0c060; --warn-soft: #3a2e12;
+  color-scheme: dark;
+}
+
+/* Lingua: italiano per impostazione predefinita, anche senza JavaScript. */
+:root:not([data-lang="en"]) [data-l="en"] { display: none !important; }
+:root[data-lang="en"] [data-l="it"] { display: none !important; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Intestazione */
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.top .wrap { padding-block: 2.5rem 2rem; display: grid; gap: 1.1rem; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.handle { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); letter-spacing: 0.02em; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang button {
+  font: 500 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+h1 {
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+.role { margin: 0; font: 600 1.1rem/1.4 var(--font-body); color: var(--accent); }
+.lede { margin: 0; max-width: 42rem; font-size: 1.08rem; color: var(--muted); }
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.facts li::before { content: "▸ "; color: var(--accent); }
+
+/* Sezioni */
+main .wrap { padding-block: 2.5rem 3rem; display: grid; gap: 3rem; }
+.section { display: grid; gap: 1.25rem; }
+.section-label {
+  font: 500 0.78rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Esperienza */
+.jobs { display: grid; gap: 1.5rem; }
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.job-when { font: 500 0.82rem/1.5 var(--font-mono); color: var(--muted); }
+.job h3 { font-family: var(--font-display); font-stretch: 88%; font-weight: 700; font-size: 1.25rem; margin: 0; }
+.job .org { margin: 0.1rem 0 0.5rem; color: var(--accent); font-weight: 600; }
+.job ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; max-width: 42rem; }
+.job .stack { margin: 0.5rem 0 0; font: 400 0.82rem/1.5 var(--font-mono); color: var(--muted); }
+.before { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 46rem; }
+
+/* Progetti */
+.projects { display: grid; gap: 3rem; }
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--ink);
+}
+.project-head { display: grid; gap: 0.5rem; }
+.project h2 {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  line-height: 1.1;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.status {
+  font: 500 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.status.prod { background: var(--ok-soft); color: var(--ok); }
+.status.dev { background: var(--warn-soft); color: var(--warn); }
+.status.proto { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.tagline { margin: 0; font-size: 1.12rem; font-weight: 600; text-wrap: balance; }
+.project-body { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.project-body p { margin: 0; max-width: 38rem; }
+.features { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; max-width: 38rem; }
+.note { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 0.75rem; }
+.side { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.shot {
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, var(--bg) 10px 11px), var(--surface);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  font: 500 0.8rem/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.shot-fig { margin: 0; display: grid; gap: 0.4rem; min-width: 0; }
+.shot-fig img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.shot-fig figcaption { font: 400 0.78rem/1.4 var(--font-mono); color: var(--muted); }
+.spec {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.spec dl { margin: 0; display: grid; gap: 0.75rem; }
+.spec dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.spec dd { margin: 0.15rem 0 0; overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chips span { border: 1px solid var(--line); border-radius: 4px; padding: 0.1rem 0.4rem; background: var(--bg); }
+
+/* Competenze, formazione, lingue */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
+.block { display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
+.block h3 { font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: 1.15rem; margin: 0; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent); }
+.kv { margin: 0; display: grid; gap: 0.55rem; }
+.kv dt { font: 500 0.7rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.kv dd { margin: 0.1rem 0 0; }
+.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.plain li span { display: block; color: var(--muted); font-size: 0.9rem; }
+.langs li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted var(--line); padding-bottom: 0.35rem; }
+.langs li b { font-weight: 600; }
+.langs li span { display: inline; font-family: var(--font-mono); font-size: 0.85rem; }
+
+/* Servizi */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.service { border-top: 2px solid var(--accent); padding-top: 0.75rem; display: grid; gap: 0.35rem; align-content: start; }
+.service h3 { font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: 1.15rem; margin: 0; }
+.service p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.method { font-family: var(--font-mono); font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+/* Contatti */
+.contact {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.contact h2 { font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: 1.6rem; margin: 0; }
+.contact p { margin: 0; max-width: 40rem; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.mail-label { font: 500 0.7rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.mail-addr {
+  font: 600 1.05rem/1.3 var(--font-mono);
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0.45rem 0.7rem;
+  user-select: all;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.copy {
+  font: 500 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.copy:hover { background: var(--accent-soft); }
+.copy-status { font-size: 0.85rem; color: var(--muted); }
+footer .wrap {
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .project { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .job { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lang button { transition: background-color 0.15s, color 0.15s; }
+}
+</style>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <span class="handle">github.com/RuneWort · Potenza, Italia</span>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" id="btn-it" data-set="it" aria-pressed="true">IT</button>
+        <button type="button" id="btn-en" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <h1>Petrica Alexandru Paduraru</h1>
+    <p class="role">Junior Full Stack Developer · Java · Spring Boot · Angular</p>
+    <p class="lede">
+      <span data-l="it">Sviluppatore full stack in Neverhack, con focus su backend Java/Spring Boot e frontend Angular. Arrivo al software da esperienze nei settori elettrico, meccanico e della ristorazione: imparo in fretta e lavoro bene in squadra. Nei progetti personali integro modelli AI in applicazioni web e mobile e sviluppo videogiochi in Unity con un team di quattro persone.</span>
+      <span data-l="en">Full stack developer at Neverhack, focused on Java/Spring Boot backends and Angular frontends. I came to software from the electrical, mechanical and hospitality sectors: I learn fast and work well in a team. In personal projects I integrate AI models into web and mobile applications and develop games in Unity with a four-person team.</span>
+    </p>
+    <ul class="facts">
+      <li>Java · Spring Boot</li>
+      <li>Angular · TypeScript</li>
+      <li>PostgreSQL · Docker</li>
+      <li>Flutter · Unity</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- Esperienza -->
+    <section class="section" id="esperienza">
+      <p class="section-label"><span data-l="it">Esperienza</span><span data-l="en">Experience</span></p>
+      <div class="jobs">
+        <article class="job">
+          <div class="job-when"><span data-l="it">01/2026 – oggi</span><span data-l="en">01/2026 – present</span></div>
+          <div>
+            <h3>Junior Full Stack Developer</h3>
+            <p class="org">Neverhack Italy S.p.A. – Software Farm · Potenza</p>
+            <ul data-l="it">
+              <li>Sviluppo di nuove funzionalità su applicazioni web esistenti, lato backend e frontend.</li>
+              <li>Integrazione di API REST e ottimizzazione delle query sul database.</li>
+              <li>Deployment, versionamento e documentazione del codice; testing e debugging con il team.</li>
+              <li>Manutenzione: gestione ticket, troubleshooting e rilascio di patch.</li>
+            </ul>
+            <ul data-l="en">
+              <li>Develop new features for existing web applications, backend and frontend.</li>
+              <li>Integrate REST APIs and optimize database queries.</li>
+              <li>Deployment, versioning and documentation; testing and debugging with the team.</li>
+              <li>Maintenance: ticketing, troubleshooting and patch releases.</li>
+            </ul>
+            <p class="stack">Java · Spring Boot · Angular · Git</p>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-when">02/2025 – 07/2025</div>
+          <div>
+            <h3>Full Stack Developer Trainee</h3>
+            <p class="org"><span data-l="it">Innovery Academy (oggi Neverhack Academy) · Potenza</span><span data-l="en">Innovery Academy (now Neverhack Academy) · Potenza</span></p>
+            <ul data-l="it">
+              <li>Percorso intensivo full stack: HTML, CSS, JavaScript, Angular, Java e Spring Boot, ciclo di vita del software.</li>
+              <li>Project work: applicazione web per la gestione delle licenze; ho progettato interfaccia e servizi REST e curato l'integrazione frontend–backend.</li>
+              <li>Lavoro in team su GitLab: branch, merge request e risoluzione dei conflitti di merge.</li>
+            </ul>
+            <ul data-l="en">
+              <li>Intensive full stack program: HTML, CSS, JavaScript, Angular, Java and Spring Boot, software development lifecycle.</li>
+              <li>Project work: license management web application; designed the UI and REST services and handled frontend–backend integration.</li>
+              <li>Team workflow on GitLab: branches, merge requests and merge conflict resolution.</li>
+            </ul>
+            <p class="stack">Java · Spring Boot · Angular · GitLab · SourceTree</p>
+          </div>
+        </article>
+      </div>
+      <p class="before">
+        <span data-l="it">Prima del software: addetto sala (2022–2024), elettricista (2019–2020), tornitore (2015–2017).</span>
+        <span data-l="en">Before software: waiter (2022–2024), electrician (2019–2020), metal lathe operator (2015–2017).</span>
+      </p>
+    </section>
+
+    <!-- Progetti -->
+    <section class="section" id="progetti">
+      <p class="section-label"><span data-l="it">Progetti personali</span><span data-l="en">Personal projects</span></p>
+      <div class="projects">
+
+        <!-- Repetita -->
+        <article class="project" id="repetita">
+          <div class="project-body">
+            <div class="project-head">
+              <h2>Repetita
+                <span class="status dev"><span data-l="it">In sviluppo</span><span data-l="en">In development</span></span>
+              </h2>
+              <p class="tagline">
+                <span data-l="it">Il materiale di studio diventa quiz e risposte con le fonti.</span>
+                <span data-l="en">Study material turned into quizzes and answers with sources.</span>
+              </p>
+            </div>
+            <p data-l="it">Carichi slide, appunti e libri di ogni materia; Claude ne ricava quiz a risposta multipla con la pagina di origine, da ripassare con la ripetizione spaziata, e risponde alle domande citando file e pagina. Se la risposta non è nel materiale, lo dice.</p>
+            <p data-l="en">Upload slides, notes and books for each subject; Claude turns them into multiple-choice quizzes that cite the source page, reviewed with spaced repetition, and answers questions citing file and page. If the answer is not in the material, it says so.</p>
+            <ul class="features" data-l="it">
+              <li>Testo dei PDF estratto in background, pagina per pagina</li>
+              <li>Ripetizione spaziata (SM-2) con al massimo 20 domande nuove al giorno</li>
+              <li>Chat con le fonti e ricerca full-text in italiano su PostgreSQL</li>
+              <li>Difesa dalla prompt injection, risposte vincolate a uno schema, tetto di chiamate giornaliero</li>
+            </ul>
+            <ul class="features" data-l="en">
+              <li>PDF text extracted in the background, page by page</li>
+              <li>Spaced repetition (SM-2) with at most 20 new questions a day</li>
+              <li>Chat with sources and Italian full-text search on PostgreSQL</li>
+              <li>Prompt-injection defence, schema-constrained answers, daily call cap</li>
+            </ul>
+            <p class="note" data-l="it">Quiz e chat sono implementati; il collaudo con il modello reale è il prossimo passo.</p>
+            <p class="note" data-l="en">Quizzes and chat are implemented; testing against the real model is the next step.</p>
+          </div>
+          <div class="side">
+            <figure class="shot-fig">
+              <img src="img/repetita.png" width="1680" height="1200" loading="lazy" alt="Repetita: pagina dei documenti di una materia con un file di appunti pronto">
+              <figcaption><span data-l="it">Documenti di una materia, con dati di esempio.</span><span data-l="en">Documents of a subject, with sample data.</span></figcaption>
+            </figure>
+            <div class="spec">
+              <dl>
+                <div>
+                  <dt>Stack</dt>
+                  <dd class="chips"><span>Java 21</span><span>Spring Boot 4.1</span><span>PostgreSQL 17</span><span>Flyway</span><span>Angular 22</span><span>Docker</span><span>Claude API</span></dd>
+                </div>
+                <div>
+                  <dt><span data-l="it">Architettura</span><span data-l="en">Architecture</span></dt>
+                  <dd data-l="it">Package per funzione; il modello AI sta dietro interfacce, con implementazioni finte per i test</dd>
+                  <dd data-l="en">Package by feature; the AI model sits behind interfaces, with fake implementations for tests</dd>
+                </div>
+                <div>
+                  <dt>Test</dt>
+                  <dd data-l="it">~350 metodi backend (15 di integrazione con Testcontainers) · ~150 frontend</dd>
+                  <dd data-l="en">~350 backend methods (15 integration tests with Testcontainers) · ~150 frontend</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- FocusVille -->
+        <article class="project" id="focusville">
+          <div class="project-body">
+            <div class="project-head">
+              <h2>FocusVille
+                <span class="status dev"><span data-l="it">In sviluppo</span><span data-l="en">In development</span></span>
+              </h2>
+              <p class="tagline">
+                <span data-l="it">Il tempo di studio fa crescere una città.</span>
+                <span data-l="en">Study time grows a city.</span>
+              </p>
+            </div>
+            <p data-l="it">Gioco per lo studio concentrato: il tempo di studio è l'orologio del gioco, e le sessioni fanno guadagnare risorse con cui i costruttori fanno crescere un villaggio. La mappa isometrica è fatta in Unity e gira nel browser dentro l'app Angular, che parla con un backend REST protetto da JWT.</p>
+            <p data-l="en">A game for focused study: study time is the game clock, and sessions earn resources that builders use to grow a village. The isometric map is built in Unity and runs in the browser inside the Angular app, which talks to a JWT-protected REST backend.</p>
+            <ul class="features" data-l="it">
+              <li>Mappa isometrica Unity (WebGL) incorporata nell'app Angular, con un ponte tra pagina e motore</li>
+              <li>Sessioni di studio che producono risorse e costruzioni</li>
+              <li>Autenticazione con JWT e dati su PostgreSQL</li>
+              <li>Integrazione continua con GitHub Actions</li>
+            </ul>
+            <ul class="features" data-l="en">
+              <li>Isometric Unity map (WebGL) embedded in the Angular app, with a page-to-engine bridge</li>
+              <li>Study sessions that produce resources and buildings</li>
+              <li>JWT authentication and data on PostgreSQL</li>
+              <li>Continuous integration with GitHub Actions</li>
+            </ul>
+          </div>
+          <div class="side">
+            <figure class="shot-fig">
+              <img src="img/focusville.png" width="1440" height="900" loading="lazy" alt="FocusVille: villaggio isometrico in Unity con municipio e case, timer di studio e pannello delle risorse">
+              <figcaption><span data-l="it">Il villaggio in Unity WebGL dentro l'app Angular, con dati di prova.</span><span data-l="en">The Unity WebGL village inside the Angular app, with test data.</span></figcaption>
+            </figure>
+            <div class="spec">
+              <dl>
+                <div>
+                  <dt>Stack</dt>
+                  <dd class="chips"><span>Java 17</span><span>Spring Boot 3.2</span><span>JWT</span><span>PostgreSQL</span><span>Angular 20</span><span>Unity 6 · WebGL</span><span>C#</span><span>Docker</span></dd>
+                </div>
+                <div>
+                  <dt><span data-l="it">Architettura</span><span data-l="en">Architecture</span></dt>
+                  <dd data-l="it">Backend REST Spring Boot; frontend Angular che incorpora la build WebGL di Unity e comunica con il gioco tramite un ponte JavaScript</dd>
+                  <dd data-l="en">Spring Boot REST backend; Angular frontend that embeds the Unity WebGL build and talks to the game through a JavaScript bridge</dd>
+                </div>
+                <div>
+                  <dt>Test</dt>
+                  <dd data-l="it">~300 test backend · ~320 frontend · CI su GitHub Actions</dd>
+                  <dd data-l="en">~300 backend tests · ~320 frontend · CI on GitHub Actions</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- DispensaHub -->
+        <article class="project" id="dispensahub">
+          <div class="project-body">
+            <div class="project-head">
+              <h2>DispensaHub
+                <span class="status prod"><span data-l="it">In produzione</span><span data-l="en">In production</span></span>
+              </h2>
+              <p class="tagline">
+                <span data-l="it">La dispensa di famiglia, condivisa e senza sprechi.</span>
+                <span data-l="en">The family pantry, shared and waste-free.</span>
+              </p>
+            </div>
+            <p data-l="it">App Android per tutta la famiglia: inventario di frigo, freezer e dispensa con scadenze calcolate, lista della spesa con modalità supermercato, 119 ricette confrontate con quello che c'è in casa, chef AI e piano pasti settimanale.</p>
+            <p data-l="en">Android app for the whole family: fridge, freezer and cupboard inventory with computed expiry dates, a shopping list with supermarket mode, 119 recipes matched against what is at home, an AI chef and a weekly meal plan.</p>
+            <ul class="features" data-l="it">
+              <li>Prodotti aggiunti con il codice a barre (Open Food Facts), la foto dell'etichetta letta dall'AI o a mano</li>
+              <li>Famiglia con codice invito, senza registrazione; dati isolati tra famiglie</li>
+              <li>Ricettario passato da 624 a 5 query al database</li>
+              <li>Rilascio con backup automatico e ritorno alla versione precedente se qualcosa non parte</li>
+            </ul>
+            <ul class="features" data-l="en">
+              <li>Items added by barcode (Open Food Facts), AI-read label photo or by hand</li>
+              <li>Family invite code, no sign-up; data isolated between families</li>
+              <li>Recipe catalogue reduced from 624 to 5 database queries</li>
+              <li>Releases with automatic backup and rollback if anything fails to start</li>
+            </ul>
+          </div>
+          <div class="side">
+            <figure class="shot-fig">
+              <img src="img/dispensahub.png" width="1920" height="1200" loading="lazy" alt="DispensaHub su Android: inventario con prodotti scaduti e in scadenza, e ricettario che indica le ricette fattibili con la dispensa">
+              <figcaption><span data-l="it">Inventario con le scadenze e ricettario confrontato con la dispensa, con dati di prova.</span><span data-l="en">Inventory with expiry dates and recipes matched against the pantry, with test data.</span></figcaption>
+            </figure>
+            <div class="spec">
+              <dl>
+                <div>
+                  <dt>Stack</dt>
+                  <dd class="chips"><span>Flutter</span><span>Java 17</span><span>Spring Boot 3.2</span><span>Spring Security + JWT</span><span>PostgreSQL 16</span><span>Docker</span><span>Caddy</span><span>Gemini</span></dd>
+                </div>
+                <div>
+                  <dt><span data-l="it">Architettura</span><span data-l="en">Architecture</span></dt>
+                  <dd data-l="it">App Flutter con Provider → API REST (13 controller) → servizi → JPA; in produzione su una VM cloud da 1 GB dietro HTTPS</dd>
+                  <dd data-l="en">Flutter app with Provider → REST API (13 controllers) → services → JPA; in production on a 1 GB cloud VM behind HTTPS</dd>
+                </div>
+                <div>
+                  <dt><span data-l="it">Verifiche</span><span data-l="en">Checks</span></dt>
+                  <dd data-l="it">110 controlli end-to-end: percorso utente, sicurezza, AI</dd>
+                  <dd data-l="en">110 end-to-end checks: user journey, security, AI</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- SmartSpend -->
+        <article class="project" id="smartspend">
+          <div class="project-body">
+            <div class="project-head">
+              <h2>SmartSpend
+                <span class="status proto"><span data-l="it">Prototipo</span><span data-l="en">Prototype</span></span>
+              </h2>
+              <p class="tagline">
+                <span data-l="it">Le spese personali in un colpo d'occhio, dagli estratti conto PDF.</span>
+                <span data-l="en">Personal spending at a glance, straight from PDF bank statements.</span>
+              </p>
+            </div>
+            <p data-l="it">Applicazione web per gestire entrate e uscite: importa gli estratti conto in PDF, li ordina per categoria e conto, riconosce le voci ricorrenti e mostra saldo, tasso di risparmio e andamento mese per mese.</p>
+            <p data-l="en">Web application to manage income and expenses: it imports PDF bank statements, sorts them by category and account, recognizes recurring items and shows balance, savings rate and the month-by-month trend.</p>
+            <ul class="features" data-l="it">
+              <li>Importazione degli estratti conto PDF con Apache PDFBox</li>
+              <li>Categorie, conti, voci ricorrenti e storico delle importazioni</li>
+              <li>Dashboard con riepilogo, spese per categoria e andamento mensile</li>
+              <li>Assistente sulle spese: motore offline, oppure OpenAI, Gemini o OpenRouter con la chiave dell'utente</li>
+            </ul>
+            <ul class="features" data-l="en">
+              <li>PDF bank statement import with Apache PDFBox</li>
+              <li>Categories, accounts, recurring items and import history</li>
+              <li>Dashboard with summary, spending by category and monthly trend</li>
+              <li>Spending assistant: offline engine, or OpenAI, Gemini or OpenRouter with the user's own key</li>
+            </ul>
+            <p class="note" data-l="it">Prototipo: test automatici e rifinitura dell'interfaccia sono i prossimi passi.</p>
+            <p class="note" data-l="en">Prototype: automated tests and interface polish are the next steps.</p>
+          </div>
+          <div class="side">
+            <figure class="shot-fig">
+              <img src="img/smartspend.png" width="1170" height="690" loading="lazy" alt="SmartSpend: riepilogo di spese, saldo e tasso di risparmio, con l'andamento mensile di entrate e uscite">
+              <figcaption><span data-l="it">Riepilogo e andamento mensile, con dati inventati.</span><span data-l="en">Summary and monthly trend, with made-up data.</span></figcaption>
+            </figure>
+            <div class="spec">
+              <dl>
+                <div>
+                  <dt>Stack</dt>
+                  <dd class="chips"><span>Java 17</span><span>Spring Boot 3.2</span><span>Spring Data JPA</span><span>PostgreSQL 16</span><span>Angular 17</span><span>PrimeNG</span><span>PDFBox</span><span>Docker</span></dd>
+                </div>
+                <div>
+                  <dt><span data-l="it">Architettura</span><span data-l="en">Architecture</span></dt>
+                  <dd data-l="it">Controller REST → servizi → repository JPA su PostgreSQL; parser PDF dedicato; frontend Angular servito da nginx</dd>
+                  <dd data-l="en">REST controllers → services → JPA repositories on PostgreSQL; dedicated PDF parser; Angular frontend served by nginx</dd>
+                </div>
+                <div>
+                  <dt>Test</dt>
+                  <dd data-l="it">Da scrivere</dd>
+                  <dd data-l="en">Still to be written</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Competenze, formazione, lingue -->
+    <section class="section" id="competenze">
+      <p class="section-label"><span data-l="it">Competenze e formazione</span><span data-l="en">Skills and education</span></p>
+      <div class="grid-3">
+        <div class="block">
+          <h3><span data-l="it">Competenze tecniche</span><span data-l="en">Technical skills</span></h3>
+          <dl class="kv">
+            <div><dt><span data-l="it">Linguaggi</span><span data-l="en">Languages</span></dt><dd>Java, C#, Dart, TypeScript, JavaScript, HTML, CSS, SQL</dd></div>
+            <div><dt>Framework</dt><dd>Spring Boot, Angular, Flutter, Unity</dd></div>
+            <div><dt><span data-l="it">Integrazioni e dati</span><span data-l="en">Data and integrations</span></dt><dd><span data-l="it">API REST, JWT, PostgreSQL, Flyway, API di LLM (Gemini, Claude)</span><span data-l="en">REST APIs, JWT, PostgreSQL, Flyway, LLM APIs (Gemini, Claude)</span></dd></div>
+            <div><dt><span data-l="it">Strumenti</span><span data-l="en">Tools</span></dt><dd>Git, GitLab, Docker, Maven, Gradle, Google Cloud, IntelliJ IDEA, Eclipse, VS Code</dd></div>
+            <div><dt><span data-l="it">Metodo</span><span data-l="en">Practice</span></dt><dd><span data-l="it">Testing e debugging, deployment, versionamento e documentazione</span><span data-l="en">Testing and debugging, deployment, versioning and documentation</span></dd></div>
+          </dl>
+        </div>
+        <div class="block">
+          <h3><span data-l="it">Formazione</span><span data-l="en">Education</span></h3>
+          <ul class="plain">
+            <li><span data-l="it">Laurea triennale in Informatica</span><span data-l="en">Bachelor's degree in Computer Science</span><span><span data-l="it">Università della Basilicata · 2021 – in corso</span><span data-l="en">University of Basilicata · 2021 – in progress</span></span></li>
+            <li><span data-l="it">Corso Videogiochi e Digital Art</span><span data-l="en">Video Games and Digital Art course</span><span><span data-l="it">Master.D · 2024 – in corso</span><span data-l="en">Master.D · 2024 – in progress</span></span></li>
+            <li><span data-l="it">Corso Sviluppo Siti Web</span><span data-l="en">Web Development course</span><span><span data-l="it">Aulab · 5 giorni</span><span data-l="en">Aulab · 5 days</span></span></li>
+            <li><span data-l="it">Diploma AFM (Amministrazione, Finanza e Marketing)</span><span data-l="en">High school diploma in Business Administration, Finance and Marketing</span><span>ISIS E. Corbino, Contursi Terme</span></li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span data-l="it">Lingue</span><span data-l="en">Languages</span></h3>
+          <ul class="plain langs">
+            <li><b><span data-l="it">Rumeno</span><span data-l="en">Romanian</span></b><span><span data-l="it">madrelingua</span><span data-l="en">native</span></span></li>
+            <li><b><span data-l="it">Italiano</span><span data-l="en">Italian</span></b><span>C2</span></li>
+            <li><b><span data-l="it">Spagnolo</span><span data-l="en">Spanish</span></b><span>B2</span></li>
+            <li><b><span data-l="it">Inglese</span><span data-l="en">English</span></b><span><span data-l="it">B1 scritto · A2 orale</span><span data-l="en">B1 written · A2 spoken</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cosa so costruire -->
+    <section class="section">
+      <p class="section-label"><span data-l="it">Cosa so costruire</span><span data-l="en">What I build</span></p>
+      <div class="services">
+        <div class="service">
+          <h3><span data-l="it">Applicazioni web</span><span data-l="en">Web applications</span></h3>
+          <p data-l="it">Gestionali e applicazioni su misura con Spring Boot e Angular: dati, utenti, report.</p>
+          <p data-l="en">Custom business tools and applications with Spring Boot and Angular: data, users, reports.</p>
+        </div>
+        <div class="service">
+          <h3><span data-l="it">API e integrazioni</span><span data-l="en">APIs and integrations</span></h3>
+          <p data-l="it">Servizi REST, autenticazione JWT e collegamenti con sistemi e fonti esterne.</p>
+          <p data-l="en">REST services, JWT authentication and connections to external systems and data sources.</p>
+        </div>
+        <div class="service">
+          <h3><span data-l="it">Funzioni AI</span><span data-l="en">AI features</span></h3>
+          <p data-l="it">Riassunti, classificazioni e chat sui documenti, con tetti di spesa e risposte verificate.</p>
+          <p data-l="en">Summaries, classification and document chat, with spending caps and checked answers.</p>
+        </div>
+        <div class="service">
+          <h3><span data-l="it">App e giochi</span><span data-l="en">Apps and games</span></h3>
+          <p data-l="it">App Android con Flutter e videogiochi in Unity, anche integrati in pagine web.</p>
+          <p data-l="en">Android apps with Flutter and Unity games, including games embedded in web pages.</p>
+        </div>
+      </div>
+      <p class="method">
+        <span data-l="it">Ogni progetto con test automatici, Docker per l'installazione e documentazione.</span>
+        <span data-l="en">Every project with automated tests, Docker for deployment and documentation.</span>
+      </p>
+    </section>
+
+    <!-- Contatti -->
+    <section class="contact" id="contatti">
+      <h2><span data-l="it">Contatti</span><span data-l="en">Contact</span></h2>
+      <p data-l="it">Il codice di questi progetti è in repository privati: su richiesta lo mostro durante un colloquio o do accesso in lettura.</p>
+      <p data-l="en">The code of these projects lives in private repositories: on request I walk through it in a call or grant read access.</p>
+      <div class="mail">
+        <span class="mail-label">Email</span>
+        <span class="mail-addr" id="mail-addr">alexandropaduraru@gmail.com</span>
+        <button type="button" id="copy-mail" class="copy"><span data-l="it">Copia</span><span data-l="en">Copy</span></button>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Petrica Alexandru Paduraru · github.com/RuneWort</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.lang button');
+  function apply(lang) {
+    if (lang !== 'en') lang = 'it';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === lang)); });
+  }
+  function fromHash() { return location.hash === '#en' ? 'en' : 'it'; }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-set');
+      apply(lang);
+      try { history.replaceState(null, '', lang === 'en' ? '#en' : '#it'); } catch (e) { location.hash = lang; }
+    });
+  });
+  window.addEventListener('hashchange', function () { apply(fromHash()); });
+  apply(fromHash());
+
+  var copyBtn = document.getElementById('copy-mail');
+  var addr = document.getElementById('mail-addr');
+  var status = document.getElementById('copy-status');
+  function say(it, en) { status.textContent = root.getAttribute('data-lang') === 'en' ? en : it; }
+  function selectAddr() {
+    try { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+  copyBtn.addEventListener('click', function () {
+    var text = addr.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        say('Indirizzo copiato.', 'Address copied.');
+      }, function () {
+        selectAddr(); say('Indirizzo selezionato: premi Ctrl+C per copiarlo.', 'Address selected: press Ctrl+C to copy it.');
+      });
+    } else {
+      selectAddr(); say('Indirizzo selezionato: premi Ctrl+C per copiarlo.', 'Address selected: press Ctrl+C to copy it.');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
