@@ -291,6 +291,7 @@ footer .wrap {
   .lang button { transition: background-color 0.15s, color 0.15s; }
 }
 </style>
+<script>if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) {} }</script>
 </head>
 <body><header class="top">
   <div class="wrap">
@@ -664,7 +665,7 @@ footer .wrap {
       <p data-l="en">The code of these projects lives in private repositories: on request I walk through it in a call or grant read access.</p>
       <div class="mail">
         <span class="mail-label">Email</span>
-        <span class="mail-addr" id="mail-addr">alexandropaduraru@gmail.com</span>
+        <span class="mail-addr" id="mail-addr" data-u="urarudapordnaxela" data-d="moc.liamg"><noscript>alexandropaduraru [at] gmail [dot] com</noscript></span>
         <button type="button" id="copy-mail" class="copy"><span data-l="it">Copia</span><span data-l="en">Copy</span></button>
         <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
       </div>
@@ -676,6 +677,7 @@ footer .wrap {
   <div class="wrap">Petrica Alexandru Paduraru · github.com/RuneWort</div>
 </footer>
 
+<script>(function () { var e = document.getElementById('mail-addr'); if (!e) return; function r(s) { return s.split('').reverse().join(''); } e.textContent = r(e.getAttribute('data-u')) + '@' + r(e.getAttribute('data-d')); })();</script>
 <script>
 (function () {
   var root = document.documentElement;
